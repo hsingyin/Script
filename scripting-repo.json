@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "scripts": [
+    { "slug": "agyresets", "path": "Scripting/AgyResets" },
+    { "slug": "ai-relay-usage", "path": "Scripting/AI Relay Usage" },
+    { "slug": "bing-wallpaper", "path": "Scripting/Bing壁纸" },
+    { "slug": "dmit", "path": "Scripting/DMIT" }
+  ]
+}

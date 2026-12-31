@@ -1,0 +1,36 @@
+{
+  "color": "rgba(43, 190, 81,1)",
+  "author": null,
+  "contributors": [],
+  "name": "Bing壁纸",
+  "intentInputTypes": [],
+  "version": "1.2.0",
+  "localizedDescriptions": {
+    "zh": "Bing 每日壁纸小组件：多源取最新、支持手动指定日期、图片本地缓存与可读性文字遮罩。",
+    "en": "Bing daily wallpaper widget with multi-source freshness, manual date selection, on-device image caching and readable text overlays.",
+    "fr": "",
+    "de": "",
+    "es": "",
+    "ru": "",
+    "ja": "",
+    "pt": "",
+    "it": ""
+  },
+  "iconImage": null,
+  "description": "Bing 每日壁纸小组件：多源取最新、支持手动指定日期、图片本地缓存与可读性文字遮罩。",
+  "runInApp": false,
+  "permissions": null,
+  "icon": "photo.on.rectangle",
+  "localizedNames": {
+    "ru": "",
+    "fr": "",
+    "es": "",
+    "it": "",
+    "en": "Bing Wallpaper",
+    "ja": "",
+    "zh": "Bing壁纸",
+    "de": "",
+    "pt": ""
+  },
+  "entry": "index.tsx"
+}

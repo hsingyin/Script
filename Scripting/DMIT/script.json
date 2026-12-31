@@ -1,0 +1,20 @@
+{
+  "version": "1.0.1",
+  "iconImage": null,
+  "localizedDescriptions": {
+    "zh": "a DMIT Widget",
+    "en": "a DMIT Widget"
+  },
+  "icon": "externaldrive.fill",
+  "color": "rgba(28, 140, 255,1)",
+  "author": null,
+  "contributors": [],
+  "intentInputTypes": [],
+  "runInApp": false,
+  "name": "DMIT",
+  "description": "a DMIT Widget",
+  "localizedNames": {
+    "en": "DMIT",
+    "zh": "DMIT"
+  }
+}

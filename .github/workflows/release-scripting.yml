@@ -1,0 +1,53 @@
+name: 发布 Scripting 脚本
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Scripting/**'
+      - 'scripting-repo.json'
+      - '.github/scripts/package-scripting.py'
+      - '.github/workflows/release-scripting.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-scripting
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # 重试旧任务时仍从当前 main 发布。
+          ref: main
+          persist-credentials: false
+      - name: 验证项目并打包
+        run: python3 .github/scripts/package-scripting.py "$RUNNER_TEMP/scripting"
+      - name: 上传、验证并发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="scripting-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          packages="$RUNNER_TEMP/scripting"
+          releases="repos/$GITHUB_REPOSITORY/releases"
+          commit=$(git rev-parse HEAD)
+          id=$(gh api "$releases" -f tag_name="$tag" -f target_commitish="$commit" \
+            -f name="Scripting 脚本 · $GITHUB_RUN_NUMBER" -F draft=true \
+            -f body="源代码提交 $commit" --jq .id)
+          gh release upload "$tag" "$packages"/*.scripting
+          (cd "$packages" && sha256sum -- *.scripting | LC_ALL=C sort) > "$RUNNER_TEMP/expected"
+          gh api --paginate "$releases/$id/assets?per_page=100" \
+            --jq '.[] | select(.state == "uploaded") | (.digest | ltrimstr("sha256:")) + "  " + .name' \
+            | LC_ALL=C sort > "$RUNNER_TEMP/uploaded"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/uploaded"
+          gh api --method PATCH "$releases/$id" -F draft=false -f make_latest=true --jq .html_url

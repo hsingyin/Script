@@ -1,0 +1,34 @@
+{
+  "contributors": [],
+  "description": "追踪 Google Antigravity 中 Gemini 配额重置公告，提供小号、中号和大号桌面小组件。展示最近重置时间、累计重置次数、平均间隔及最长间隔；中号与大号附带最近 26 周的重置热力图，按重置类型着色（每周重置 / 触发限流 / 未标注）。\n\n数据来自 agyresets.com 的公开只读 API，无需登录或配置密钥。默认每 15 分钟请求刷新，实际刷新时间由系统调度；点击小组件可查看来源网页与完整公告时间线。\n\n仅展示公开的重置公告记录，不读取个人账号剩余额度，也不会执行任何重置操作。数据来源为第三方站点，与 Google、Antigravity 官方均无隶属关系。",
+  "entry": "index.tsx",
+  "localizedNames": {
+    "it": "",
+    "pt": "",
+    "ru": "",
+    "ja": "",
+    "en": "AgyResets",
+    "es": "",
+    "fr": "",
+    "zh": "AgyResets",
+    "de": ""
+  },
+  "icon": "arrow.clockwise.circle.fill",
+  "permissions": null,
+  "version": "1.0.3",
+  "iconImage": "https://unpkg.com/@lobehub/icons-static-png@2.12.0/dark/antigravity.png",
+  "name": "AgyResets",
+  "color": "#3D6EF5",
+  "runInApp": false,
+  "intentInputTypes": [],
+  "localizedDescriptions": {
+    "en": "Track Gemini quota reset announcements for Google Antigravity with small, medium and large Home Screen widgets. Shows the latest reset time, total reset count, average interval and longest interval; the medium and large widgets add a 26-week heatmap coloured by reset type (weekly / rate-limit triggered / unspecified).\n\nData comes from the public read-only API at agyresets.com. No sign-in or API key is required. The widget asks to refresh every 15 minutes; actual timing is controlled by the system. Tap the widget to open the source website and the full announcement timeline.\n\nOnly public announcement history is shown. Your account quota is never read and no reset is performed. The data source is a third-party site not affiliated with Google or Antigravity.",
+    "zh": "追踪 Google Antigravity 中 Gemini 配额重置公告，提供小号、中号和大号桌面小组件。展示最近重置时间、累计重置次数、平均间隔及最长间隔；中号与大号附带最近 26 周的重置热力图，按重置类型着色（每周重置 / 触发限流 / 未标注）。\n\n数据来自 agyresets.com 的公开只读 API，无需登录或配置密钥。默认每 15 分钟请求刷新，实际刷新时间由系统调度；点击小组件可查看来源网页与完整公告时间线。\n\n仅展示公开的重置公告记录，不读取个人账号剩余额度，也不会执行任何重置操作。数据来源为第三方站点，与 Google、Antigravity 官方均无隶属关系。",
+    "zh-Hans": "追踪 Google Antigravity 中 Gemini 配额重置公告，提供小号、中号和大号桌面小组件。展示最近重置时间、累计重置次数、平均间隔及最长间隔；中号与大号附带最近 26 周的重置热力图，按重置类型着色（每周重置 / 触发限流 / 未标注）。\n\n数据来自 agyresets.com 的公开只读 API，无需登录或配置密钥。默认每 15 分钟请求刷新，实际刷新时间由系统调度；点击小组件可查看来源网页与完整公告时间线。\n\n仅展示公开的重置公告记录，不读取个人账号剩余额度，也不会执行任何重置操作。数据来源为第三方站点，与 Google、Antigravity 官方均无隶属关系。"
+  },
+  "author": {
+    "homepage": null,
+    "email": null,
+    "name": "hyruleboss"
+  }
+}
