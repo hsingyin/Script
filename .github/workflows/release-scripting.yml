@@ -37,17 +37,41 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="scripting-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          draft_tag="scripting-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           packages="$RUNNER_TEMP/scripting"
-          releases="repos/$GITHUB_REPOSITORY/releases"
+          repo="repos/$GITHUB_REPOSITORY"
+          releases="$repo/releases"
           commit=$(git rev-parse HEAD)
-          id=$(gh api "$releases" -f tag_name="$tag" -f target_commitish="$commit" \
-            -f name="Scripting 脚本 · $GITHUB_RUN_NUMBER" -F draft=true \
+          id=$(gh api "$releases" -f tag_name="$draft_tag" -f target_commitish="$commit" \
+            -F draft=true \
             -f body="源代码提交 $commit" --jq .id)
-          gh release upload "$tag" "$packages"/*.scripting
+          gh release upload "$draft_tag" "$packages"/*.scripting
           (cd "$packages" && sha256sum -- *.scripting | LC_ALL=C sort) > "$RUNNER_TEMP/expected"
           gh api --paginate "$releases/$id/assets?per_page=100" \
             --jq '.[] | select(.state == "uploaded") | (.digest | ltrimstr("sha256:")) + "  " + .name' \
             | LC_ALL=C sort > "$RUNNER_TEMP/uploaded"
           diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/uploaded"
-          gh api --method PATCH "$releases/$id" -F draft=false -f make_latest=true --jq .html_url
+
+          # 每个版本先保留固定标签，便于下一次发布归档。
+          gh api "$repo/git/refs" -f ref="refs/tags/scripting-release-$id" -f sha="$commit" --silent
+          latest_sha=$(gh api "$repo/git/matching-refs/tags/latest" \
+            --jq '.[] | select(.ref == "refs/tags/latest") | .object.sha')
+          previous_id=$(gh api --paginate "$releases?per_page=100" \
+            --jq '.[] | select(.tag_name == "latest" and .draft == false) | .id')
+          if [[ -n "$previous_id" ]]; then
+            archive_tag="scripting-release-$previous_id"
+            archive_sha=$(gh api "$repo/git/ref/tags/$archive_tag" --jq .object.sha)
+            if [[ -z "$latest_sha" || "$archive_sha" != "$latest_sha" ]]; then
+              echo "latest 和 $archive_tag 的提交不一致，无法归档" >&2
+              exit 1
+            fi
+            gh api --method PATCH "$releases/$previous_id" -f tag_name="$archive_tag" --silent
+          fi
+          if [[ -n "$latest_sha" ]]; then
+            gh api --method PATCH "$repo/git/refs/tags/latest" -f sha="$commit" --silent
+          else
+            gh api "$repo/git/refs" -f ref=refs/tags/latest -f sha="$commit" --silent
+          fi
+          title="Latest · $(TZ=Asia/Shanghai date '+%F %H:%M')"
+          gh api --method PATCH "$releases/$id" -f tag_name=latest -f name="$title" \
+            -F draft=false -f make_latest=true --jq .html_url
