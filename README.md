@@ -1,14 +1,21 @@
 # Script
 
+这个仓库收录 Scripting 脚本与小组件，以及 Surge 模块和图标集。
+
 ## Scripting 脚本
 
-| 脚本 | 功能 | 导入 |
-| --- | --- | --- |
-| [AgyResets](Scripting/AgyResets/) | 查看 Google Antigravity 的 Gemini 配额重置公告和历史趋势。 | [导入](https://scripting.fun/import_scripts?urls=https%3A%2F%2Fgithub.com%2Fhsingyin%2FScript%2Freleases%2Flatest%2Fdownload%2Fagyresets.scripting) |
-| [AI Relay Usage](Scripting/AI%20Relay%20Usage/) | 查询 AI 中转服务的余额与用量，支持 OpenRouter。 | [导入](https://scripting.fun/import_scripts?urls=https%3A%2F%2Fgithub.com%2Fhsingyin%2FScript%2Freleases%2Flatest%2Fdownload%2Fai-relay-usage.scripting) |
-| [Bing壁纸](Scripting/Bing壁纸/) | 展示 Bing 每日壁纸，支持按日期选择和缓存图片。 | [导入](https://scripting.fun/import_scripts?urls=https%3A%2F%2Fgithub.com%2Fhsingyin%2FScript%2Freleases%2Flatest%2Fdownload%2Fbing-wallpaper.scripting) |
-| [DMIT](Scripting/DMIT/) | 查看 DMIT 云服务器的用量和续费信息。 | [导入](https://scripting.fun/import_scripts?urls=https%3A%2F%2Fgithub.com%2Fhsingyin%2FScript%2Freleases%2Flatest%2Fdownload%2Fdmit.scripting) |
+[脚本列表与安装说明](Scripting/README.md)包含 AgyResets、AI Relay Usage、Bing 壁纸和 DMIT。脚本更新由 GitHub Actions 根据[发布清单](scripting-repo.json)打包，并通过 [GitHub Releases](https://github.com/hsingyin/Script/releases/latest) 分发。
 
-更新对应项目目录和 `script.json` 中的版本后，将变更推送到 `main`。GitHub Actions 会根据 [`scripting-repo.json`](scripting-repo.json) 打包全部脚本并更新 [GitHub Releases](https://github.com/hsingyin/Script/releases/latest)。
+## Surge 模块
 
-`Scripting/` 下原有的单文件包保留供历史链接下载。已安装的脚本可在 Scripting 的脚本设置中，将远程来源换成新版的 `releases/latest/download/<slug>.scripting` 地址，以接收后续更新。
+| 模块 | 功能 |
+| --- | --- |
+| [服务器状态](Surge/Module/Panel/ServerCard/ServerCard.sgmodule) | 通过哪吒监控 API 在 Surge 面板查看服务器的 CPU、内存、存储与流量。 |
+| [Pixiv 去广告](Surge/Module/pixiv.sgmodule) | 过滤 Pixiv 应用内广告。 |
+| [少数派图片修复](Surge/Module/sspaiImgFix.sgmodule) | 修复少数派 CDN 图片的加载问题。 |
+
+## Surge 图标
+
+- [机场图标集](Surge/Icon/Airport.json)
+- [策略图标集](Surge/Icon/Policy.json)
+- [图标来源](Surge/Icon/Policy/README.md)
