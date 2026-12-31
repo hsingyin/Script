@@ -9,6 +9,11 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 MAX_PROJECT_SIZE = 20 * 1024 * 1024
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}")
+PACKAGE_STEMS = {
+    "agyresets": "AgyResets",
+    "ai-relay-usage": "AIRelayUsage",
+    "dmit": "DMIT",
+}
 
 
 def unique_fields(pairs):
@@ -115,5 +120,11 @@ if __name__ == "__main__":
     projects = read_manifest(Path(__file__).resolve().parents[2])
     output_dir = Path(sys.argv[1])
     output_dir.mkdir()
+    filenames = set()
     for slug, project in sorted(projects.items()):
-        package(project, output_dir / f"{slug}.scripting")
+        stem = PACKAGE_STEMS.get(slug) or "".join(part.capitalize() for part in slug.split("-"))
+        filename = f"{stem}.scripting"
+        if filename.casefold() in filenames:
+            raise ValueError(f"发布包文件名冲突：{filename}")
+        filenames.add(filename.casefold())
+        package(project, output_dir / filename)
